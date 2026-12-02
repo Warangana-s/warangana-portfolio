@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Portfolio of Warangana Sathmini, an Information Technology undergraduate specialising in Artificial Intelligence at SLIIT." />
+  <meta name="theme-color" content="#0b1220" />
+  <title>Warangana Sathmini | AI & Software Development</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --ink: #101827;
+      --muted: #637086;
+      --paper: #f6f8fc;
+      --white: #fff;
+      --navy: #0b1220;
+      --navy2: #111d32;
+      --teal: #53d6c5;
+      --line: #e4e9f1;
+      --shadow: 0 18px 55px rgba(17, 29, 50, .09)
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.65
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 44px));
+      margin: auto
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 18, 32, .92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, .08)
+    }
+
+    .nav-inner {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .brand {
+      font-family: "Space Grotesk";
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -.04em;
+      font-size: 1.1rem
+    }
+
+    .brand span {
+      color: var(--teal)
+    }
+
+    .navlinks {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      color: #c5cede;
+      font-size: .9rem
+    }
+
+    .navlinks a:hover {
+      color: var(--teal)
+    }
+
+    .nav-cta {
+      border: 1px solid rgba(83, 214, 197, .55);
+      padding: 9px 15px;
+      border-radius: 999px;
+      color: var(--teal)
+    }
+
+    .hero {
+      background: radial-gradient(circle at 82% 18%, rgba(83, 214, 197, .16), transparent 27%), linear-gradient(125deg, var(--navy), var(--navy2));
+      color: #fff;
+      padding: 105px 0 100px;
+      overflow: hidden;
+      position: relative
+    }
+
+    .hero:after {
+      content: "";
+      position: absolute;
+      width: 480px;
+      height: 480px;
+      border: 1px solid rgba(83, 214, 197, .13);
+      border-radius: 50%;
+      right: -170px;
+      bottom: -300px;
+      box-shadow: 0 0 0 55px rgba(83, 214, 197, .025), 0 0 0 110px rgba(83, 214, 197, .02)
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      color: var(--teal);
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      font-size: .75rem
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 0 5px rgba(83, 214, 197, .12)
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: "Space Grotesk", sans-serif;
+      line-height: 1.15;
+      letter-spacing: -.04em
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 6vw, 5.2rem);
+      max-width: 780px;
+      margin: 24px 0 20px
+    }
+
+    h1 em {
+      font-style: normal;
+      color: var(--teal)
+    }
+
+    .hero p {
+      max-width: 670px;
+      color: #c1ccdc;
+      font-size: 1.08rem;
+      margin: 0 0 32px
+    }
+
+    .actions {
+      display: flex;
+      gap: 13px;
+      flex-wrap: wrap
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 19px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: .92rem;
+      transition: .2s
+    }
+
+    .btn-primary {
+      background: var(--teal);
+      color: #092027
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(83, 214, 197, .2)
+    }
+
+    .btn-ghost {
+      border: 1px solid rgba(255, 255, 255, .22);
+      color: #fff
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--teal);
+      color: var(--teal)
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+      margin-top: 55px;
+      color: #aab8ca;
+      font-size: .85rem
+    }
+
+    .hero-meta strong {
+      display: block;
+      color: #fff;
+      font-size: .95rem;
+      font-weight: 600
+    }
+
+    section {
+      padding: 86px 0
+    }
+
+    .section-head {
+      margin-bottom: 34px
+    }
+
+    .kicker {
+      font-size: .75rem;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      color: #0d9f91;
+      font-weight: 700
+    }
+
+    .section-head h2 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      margin: 9px 0 10px
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 650px
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 48px;
+      align-items: start
+    }
+
+    .about-copy p {
+      color: #566276;
+      margin-top: 0
+    }
+
+    .about-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 26px;
+      border-radius: 16px;
+      box-shadow: var(--shadow)
+    }
+
+    .about-card h3 {
+      font-size: 1.1rem;
+      margin: 0 0 18px
+    }
+
+    .fact {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: .9rem
+    }
+
+    .fact:last-child {
+      border: 0
+    }
+
+    .fact span:first-child {
+      color: var(--muted)
+    }
+
+    .fact strong {
+      text-align: right
+    }
+
+    .skills {
+      background: #eef2f8
+    }
+
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px
+    }
+
+    .skill {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px
+    }
+
+    .skill h3 {
+      font-size: 1rem;
+      margin: 0 0 7px
+    }
+
+    .skill p {
+      font-size: .86rem;
+      color: var(--muted);
+      margin: 0
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px
+    }
+
+    .project {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 25px;
+      box-shadow: 0 8px 28px rgba(17, 29, 50, .04);
+      display: flex;
+      flex-direction: column;
+      min-height: 270px;
+      transition: .22s
+    }
+
+    .project:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow)
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px
+    }
+
+    .project-type {
+      font-size: .73rem;
+      color: #0d9186;
+      background: #e5faf6;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-weight: 700
+    }
+
+    .project-index {
+      font-family: "Space Grotesk";
+      color: #b5bfcd;
+      font-size: .85rem
+    }
+
+    .project h3 {
+      font-size: 1.35rem;
+      margin: 0 0 10px
+    }
+
+    .project p {
+      color: var(--muted);
+      font-size: .92rem;
+      margin: 0 0 20px
+    }
+
+    .tags {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-top: auto;
+      margin-bottom: 20px
+    }
+
+    .tag {
+      font-size: .75rem;
+      color: #536174;
+      background: #f0f3f8;
+      padding: 5px 9px;
+      border-radius: 6px
+    }
+
+    .project-link {
+      color: #087f76;
+      font-weight: 700;
+      font-size: .88rem
+    }
+
+    .project-link:hover {
+      text-decoration: underline
+    }
+
+    .education {
+      background: #0b1220;
+      color: #fff
+    }
+
+    .education .section-head p {
+      color: #aab8ca
+    }
+
+    .edu-card {
+      border: 1px solid rgba(255, 255, 255, .12);
+      background: rgba(255, 255, 255, .04);
+      border-radius: 15px;
+      padding: 25px;
+      max-width: 760px
+    }
+
+    .edu-card h3 {
+      font-size: 1.25rem;
+      margin: 0 0 8px
+    }
+
+    .edu-card p {
+      margin: 0;
+      color: #b9c5d5
+    }
+
+    .edu-label {
+      display: inline-block;
+      color: var(--teal);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 10px
+    }
+
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px
+    }
+
+    .highlight {
+      padding: 22px;
+      border-left: 3px solid var(--teal);
+      background: #fff;
+      border-radius: 0 12px 12px 0
+    }
+
+    .highlight h3 {
+      font-size: 1rem;
+      margin: 0 0 7px
+    }
+
+    .highlight p {
+      font-size: .88rem;
+      color: var(--muted);
+      margin: 0
+    }
+
+    .contact {
+      background: linear-gradient(125deg, #101d31, #0b1220);
+      color: #fff
+    }
+
+    .contact .section-head p {
+      color: #b7c3d3
+    }
+
+    .contact-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px
+    }
+
+    .contact h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin: 8px 0 12px
+    }
+
+    .contact-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap
+    }
+
+    .contact-links a {
+      border: 1px solid rgba(255, 255, 255, .2);
+      padding: 11px 15px;
+      border-radius: 9px;
+      color: #fff;
+      font-weight: 600;
+      font-size: .88rem
+    }
+
+    .contact-links a:hover {
+      border-color: var(--teal);
+      color: var(--teal)
+    }
+
+    footer {
+      background: #080e19;
+      color: #8391a5;
+      padding: 22px 0;
+      font-size: .82rem
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap
+    }
+
+    @media(max-width:800px) {
+      .navlinks {
+        gap: 14px
+      }
+
+      .navlinks a:not(.nav-cta) {
+        display: none
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 25px
+      }
+
+      .skill-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .highlights {
+        grid-template-columns: 1fr
+      }
+
+      .contact-inner {
+        display: block
+      }
+
+      .contact-links {
+        margin-top: 25px
+      }
+    }
+
+    @media(max-width:560px) {
+      .wrap {
+        width: min(100% - 30px, 1120px)
+      }
+
+      .nav-inner {
+        height: 64px
+      }
+
+      .hero {
+        padding: 78px 0 70px
+      }
+
+      section {
+        padding: 65px 0
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr
+      }
+
+      .skill-grid {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .hero-meta {
+        gap: 17px
+      }
+
+      .hero p {
+        font-size: 1rem
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#home">WS<span>.</span></a>
+      <div class="navlinks">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a
+          href="#education">Education</a><a class="nav-cta" href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="home">
+    <div class="wrap">
+      <div class="eyebrow"><span class="dot"></span> IT Undergraduate · Artificial Intelligence</div>
+      <h1>Hi, I'm <em>Warangana</em> Sathmini.</h1>
+      <p>I'm an Information Technology undergraduate at SLIIT specialising in Artificial Intelligence, interested in
+        building practical software solutions and intelligent applications.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#projects">Explore my work <span aria-hidden="true">&nbsp;↗</span></a>
+        <a class="btn btn-ghost" href="https://github.com/Warangana-s" target="_blank" rel="noreferrer">View GitHub</a>
+      </div>
+      <div class="hero-meta">
+        <div><strong>SLIIT</strong>Information Technology</div>
+        <div><strong>Specialisation</strong>Artificial Intelligence</div>
+        <div><strong>Based in</strong>Sri Lanka</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">A little about me</div>
+          <h2>Curious about technology.<br>Focused on building solutions.</h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>I'm an undergraduate IT student specialising in Artificial Intelligence at the Sri Lanka Institute of
+              Information Technology (SLIIT). Through academic and personal projects, I have gained experience working
+              across software development, web and mobile applications, databases and AI-powered systems.</p>
+            <p>I enjoy learning new technologies, understanding how systems work together and turning ideas into useful
+              applications. I'm continuing to strengthen my technical skills through hands-on development and
+              collaborative projects.</p>
+          </div>
+          <div class="about-card">
+            <h3>Profile at a glance</h3>
+            <div class="fact"><span>Education</span><strong>Undergraduate</strong></div>
+            <div class="fact"><span>Institution</span><strong>SLIIT</strong></div>
+            <div class="fact"><span>Field</span><strong>Information Technology</strong></div>
+            <div class="fact"><span>Specialisation</span><strong>Artificial Intelligence</strong></div>
+            <div class="fact"><span>Location</span><strong>Sri Lanka</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="skills" id="skills">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Technical toolkit</div>
+          <h2>Skills & technologies</h2>
+          <p>Technologies I have used across coursework, collaborative development and personal projects.</p>
+        </div>
+        <div class="skill-grid">
+          <div class="skill">
+            <h3>Programming</h3>
+            <p>Python · Java · JavaScript · C · C# · SQL</p>
+          </div>
+          <div class="skill">
+            <h3>Web development</h3>
+            <p>React · HTML · CSS · REST APIs</p>
+          </div>
+          <div class="skill">
+            <h3>Mobile development</h3>
+            <p>Flutter · Dart</p>
+          </div>
+          <div class="skill">
+            <h3>AI & intelligent systems</h3>
+            <p>Machine Learning · Agentic AI · LangGraph</p>
+          </div>
+          <div class="skill">
+            <h3>Backend development</h3>
+            <p>ASP.NET Core · Spring Boot</p>
+          </div>
+          <div class="skill">
+            <h3>Data & databases</h3>
+            <p>SQL · PostgreSQL · MongoDB</p>
+          </div>
+          <div class="skill">
+            <h3>Development tools</h3>
+            <p>Git · GitHub · VS Code</p>
+          </div>
+          <div class="skill">
+            <h3>Other experience</h3>
+            <p>Docker · VirtualBox · API integration</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Selected work</div>
+          <h2>Projects I've worked on</h2>
+          <p>A selection of individual and collaborative projects demonstrating my experience across software
+            development and AI.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project">
+            <div class="project-top"><span class="project-type">AI · Full stack · Group project</span><span
+                class="project-index">01</span></div>
+            <h3>ExpenseGuard</h3>
+            <p>A corporate expense management platform with a multi-agent AI system for expense policy compliance and
+              fraud checks. My assigned contribution focused on the Policy Compliance module across backend, web, mobile
+              and documentation.</p>
+            <div class="tags"><span class="tag">C#</span><span class="tag">React</span><span
+                class="tag">Flutter</span><span class="tag">Python</span><span class="tag">LangGraph</span></div>
+            <a class="project-link" href="https://github.com/Warangana-s/ExpenseGuard.git" target="_blank"
+              rel="noreferrer">View repository ↗</a>
+          </article>
+          <article class="project">
+            <div class="project-top"><span class="project-type">Web application · Group project</span><span
+                class="project-index">02</span></div>
+            <h3>FloodSafe-LK</h3>
+            <p>A flood incident management platform designed for emergency coordination in Sri Lanka. My individual
+              contribution was the Emergency Resource Management module.</p>
+            <div class="tags"><span class="tag">Web development</span><span class="tag">Emergency resources</span><span
+                class="tag">Module integration</span></div>
+            <a class="project-link" href="https://github.com/Warangana-s/FloodSafe-LK.git" target="_blank"
+              rel="noreferrer">View repository ↗</a>
+          </article>
+          <article class="project">
+            <div class="project-top"><span class="project-type">Individual project</span><span
+                class="project-index">03</span></div>
+            <h3>CampusEats Dashboard</h3>
+            <p>An independently developed dashboard project. I was responsible for the project implementation, including
+              its frontend and backend structure and integration.</p>
+            <div class="tags"><span class="tag">React</span><span class="tag">JavaScript</span><span class="tag">ASP.NET
+                Core</span><span class="tag">Vite</span></div>
+            <a class="project-link" href="https://github.com/Warangana-s/campuseats-dashboard.git" target="_blank"
+              rel="noreferrer">View repository ↗</a>
+          </article>
+          <article class="project">
+            <div class="project-top"><span class="project-type">Full-stack · Mobility</span><span
+                class="project-index">04</span></div>
+            <h3>NexGO</h3>
+            <p>A ride-hailing application concept with passenger and driver experiences and an administration panel for
+              managing trips, accounts and platform revenue.</p>
+            <div class="tags"><span class="tag">TypeScript</span><span class="tag">JavaScript</span><span
+                class="tag">Flutter</span></div>
+            <span class="project-link">Project details available on request</span>
+          </article>
+          <article class="project">
+            <div class="project-top"><span class="project-type">AI / Machine Learning</span><span
+                class="project-index">05</span></div>
+            <h3>AI-Powered POS</h3>
+            <p>A point-of-sale project incorporating data-driven functionality, developed using a Java backend and
+              machine-learning and data-analysis libraries.</p>
+            <div class="tags"><span class="tag">Spring Boot</span><span class="tag">MySQL</span><span class="tag">REST
+                API</span><span class="tag">Pandas</span><span class="tag">Scikit-learn</span></div>
+            <span class="project-link">Project details available on request</span>
+          </article>
+          <article class="project">
+            <div class="project-top"><span class="project-type">Machine Learning</span><span
+                class="project-index">06</span></div>
+            <h3>Air Quality Prediction</h3>
+            <p>An academic machine-learning project focused on analysing air-quality data and developing predictive
+              modelling skills.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Machine Learning</span></div>
+            <span class="project-link">Project details available on request</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="education" id="education">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Academic background</div>
+          <h2>Education</h2>
+          <p>Building a strong foundation in computing, software engineering and artificial intelligence.</p>
+        </div>
+        <div class="edu-card">
+          <span class="edu-label">Undergraduate studies</span>
+          <h3>Sri Lanka Institute of Information Technology (SLIIT)</h3>
+          <p>Undergraduate degree in Information Technology<br>Specialisation: Artificial Intelligence</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="highlights">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Beyond academics</div>
+          <h2>Leadership & involvement</h2>
+        </div>
+        <div class="highlights">
+          <div class="highlight">
+            <h3>Student leadership</h3>
+            <p>Held Senior Prefect responsibilities during the 2019–2020 and 2022–2023 periods.</p>
+          </div>
+          <div class="highlight">
+            <h3>Achievements</h3>
+            <p>Won first place in an all island group dancing competition</p>
+          </div>
+          <div class="highlight">
+            <h3>Creative activities</h3>
+            <p>Participated in Speech & Drama activities through Trinity College London.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap contact-inner">
+        <div>
+          <div class="kicker">Let's connect</div>
+          <h2>Have an opportunity<br>or a project in mind?</h2>
+          <p style="color:#b7c3d3;margin:0">I'd be happy to connect and discuss technology, projects and opportunities.
+          </p>
+        </div>
+        <div class="contact-links">
+          <a href="https://github.com/Warangana-s" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/warangana-mamalgaha-278890401/" target="_blank" rel="noreferrer">LinkedIn
+            ↗</a>
+          <a href="mailto:waranganasathmini@gmail.com">Email ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-inner"><span>© <span id="year"></span> Warangana Sathmini</span><span>Designed & developed
+        as a personal portfolio.</span></div>
+  </footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+
+</html>
